@@ -81,10 +81,11 @@
    */
   function aosInit() {
     AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
-      once: true,
-      mirror: false
+      duration: 750,
+      easing: 'ease-out-cubic',
+      offset: 80,
+      once: false,
+      mirror: true
     });
   }
   window.addEventListener('load', aosInit);
@@ -365,4 +366,4 @@
     setTimeout(initProjectFilter, 100);
   });
 
-})();
+})();
