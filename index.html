@@ -9,12 +9,12 @@
   <meta content="Software Engineer, Backend, ASP.NET Core, .NET, SaaS, Angular, Cairo, TechMaster Academy" name="keywords">
 
   <!-- Favicons -->
-  <link href="assets/img/7336409.png" rel="icon">
+  <link href="assets/img/logo.svg" rel="icon" type="image/svg+xml">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
   <!-- Bootstrap CSS -->
@@ -37,31 +37,41 @@
 
 <body class="index-page">
 
+  <!-- Top bar: logo, language, main CTA -->
+  <div class="topbar">
+    <a href="#hero" class="brand" aria-label="Mohamed Ayman, home"><span class="brand-mark">ma<span>.</span></span></a>
+    <div class="topbar-actions">
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">عربي</button>
+      <button type="button" class="topbar-cta" data-open-contact><span data-i18n="top.cta">Work with me</span></button>
+    </div>
+  </div>
+
   <header id="header" class="header d-flex flex-column justify-content-center">
 
     <i class="header-toggle d-xl-none bi bi-list"></i>
 
     <nav id="navmenu" class="navmenu">
       <ul>
-        <li><a href="#hero"><i class="bi bi-house navicon"></i><span>Home</span></a></li>
-        <li><a href="#about"><i class="bi bi-person navicon"></i><span>About</span></a></li>
-        <li><a href="#services"><i class="bi bi-briefcase navicon"></i><span>Work with me</span></a></li>
-        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span>Experience</span></a></li>
-        <li><a href="#skills"><i class="bi bi-gear navicon"></i><span>Skills</span></a></li>
-        <li><a href="#contact"><i class="bi bi-envelope navicon"></i><span>Contact</span></a></li>
+        <li><a href="#hero"><i class="bi bi-house navicon"></i><span data-i18n="nav.home">Home</span></a></li>
+        <li><a href="#about"><i class="bi bi-person navicon"></i><span data-i18n="nav.about">About</span></a></li>
+        <li><a href="#services"><i class="bi bi-briefcase navicon"></i><span data-i18n="nav.work">Work with me</span></a></li>
+        <li><a href="#how"><i class="bi bi-signpost-split navicon"></i><span data-i18n="nav.how">How it works</span></a></li>
+        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span data-i18n="nav.exp">Experience</span></a></li>
+        <li><a href="#skills"><i class="bi bi-gear navicon"></i><span data-i18n="nav.skills">Skills</span></a></li>
+        <li><a href="#contact"><i class="bi bi-chat-dots navicon"></i><span data-i18n="nav.contact">Contact</span></a></li>
       </ul>
     </nav>
 
   </header>
 
-  <main class="main">
+  <main class="main" id="main">
 
-    <!-- Floating WhatsApp Button -->
+    <!-- Floating WhatsApp: opens the contact questions -->
     <div class="whatsapp-float">
-      <a href="https://wa.me/201029907297" target="_blank" rel="noopener" class="whatsapp-link" aria-label="Chat on WhatsApp">
+      <button type="button" class="whatsapp-link" data-open-contact aria-label="Message me on WhatsApp">
         <i class="bi bi-whatsapp"></i>
-        <span class="whatsapp-tooltip">Chat on WhatsApp</span>
-      </a>
+        <span class="whatsapp-tooltip" data-i18n="wa.tip">Message me</span>
+      </button>
     </div>
 
     <!-- Hero Section -->
@@ -72,16 +82,21 @@
       <div class="container" data-aos="zoom-out">
         <div class="row justify-content-center">
           <div class="col-lg-9">
-            <h2>Mohamed Ayman</h2>
-            <p>I'm a <span class="typed" data-typed-items="Software Engineer, Backend Engineer, Co-founder @ TechMaster">Software Engineer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
-            <p class="hero-tagline">Shipping real software. Sharing the real side of tech.</p>
+            <span class="hero-eyebrow" data-i18n="hero.eyebrow">Software Engineer &amp; Educator</span>
+            <h2 data-i18n="hero.name">Mohamed Ayman</h2>
+            <p class="hero-head" data-i18n="hero.head">I build software. I teach software.</p>
+            <p class="hero-tagline" data-i18n="hero.tag">Shipping real software. Sharing the real side of tech.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn-main" data-open-contact data-need="business"><span data-i18n="hero.cta1">Start a project</span> <i class="bi bi-arrow-right"></i></button>
+              <a href="#services" class="btn-ghost"><span data-i18n="hero.cta2">What do you need?</span></a>
+            </div>
             <div class="social-links">
-              <a href="https://www.linkedin.com/in/m7amdayman/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-              <a href="https://github.com/m7mdaymn" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
-              <a href="https://www.facebook.com/m7amdayman.dev/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-              <a href="https://www.instagram.com/m7amdayman.dev/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-              <a href="https://www.tiktok.com/@m7amdayman.dev" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
-              <a href="https://www.youtube.com/@m7amdayman" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="https://www.linkedin.com/in/m7amdayman/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://github.com/m7mdaymn" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.facebook.com/m7amdayman.dev/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/m7amdayman.dev/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.tiktok.com/@m7amdayman.dev" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="https://www.youtube.com/@m7amdayman" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
             </div>
           </div>
         </div>
@@ -98,25 +113,25 @@
           <div class="col-lg-5" data-aos="fade-right">
             <div class="about-photo">
               <img src="assets/img/1713456829530.jpeg" class="img-fluid" alt="Mohamed Ayman">
-              <span class="about-badge"><i class="bi bi-geo-alt"></i> Cairo, Egypt</span>
+              <span class="about-badge"><i class="bi bi-geo-alt"></i> <span data-i18n="about.city">Cairo, Egypt</span></span>
             </div>
           </div>
 
           <div class="col-lg-7">
-            <span class="about-eyebrow" data-aos="fade-up">Software Engineer · Co-founder @ TechMaster</span>
-            <h2 class="about-headline" data-aos="fade-up" data-aos-delay="100">I ship software.<br><span>I teach software.</span></h2>
-            <p class="about-lead" data-aos="fade-up" data-aos-delay="200">I build the part of the product people don&#39;t see — APIs, data, business rules and the systems that keep it running — for companies and clients. Then I take what I learn and teach it, so the next engineer gets there faster.</p>
+            <span class="about-eyebrow" data-aos="fade-up" data-i18n="about.eyebrow">About me</span>
+            <h2 class="about-headline" data-aos="fade-up" data-aos-delay="100"><span data-i18n="about.h1">I work where the</span><br><span class="accent" data-i18n="about.h2">real complexity lives.</span></h2>
+            <p class="about-lead" data-aos="fade-up" data-aos-delay="200" data-i18n="about.lead">APIs, data, business rules and the systems that keep a product running. I build them for companies and clients. Then I teach what I learn, so the next engineer gets there faster.</p>
 
             <div class="about-actions" data-aos="fade-up" data-aos-delay="300">
-              <a href="#services" class="about-btn about-btn-primary">Work with me <i class="bi bi-arrow-right"></i></a>
-              <a href="assets/cv/Mohamed_Ayman_CV.pdf" class="about-btn about-btn-ghost" download><i class="bi bi-download"></i> Download CV</a>
+              <button type="button" class="about-btn about-btn-primary" data-open-contact><span data-i18n="about.cta1">Work with me</span> <i class="bi bi-arrow-right"></i></button>
+              <a href="#how" class="about-btn about-btn-ghost"><span data-i18n="about.cta2">How it works</span></a>
             </div>
 
             <div class="about-stats">
-              <div class="about-stat" data-aos="zoom-in" data-aos-delay="350"><strong>100+</strong><span>learners mentored</span></div>
-              <div class="about-stat" data-aos="zoom-in" data-aos-delay="450"><strong>4+</strong><span>client projects delivered</span></div>
-              <div class="about-stat" data-aos="zoom-in" data-aos-delay="550"><strong>2</strong><span>enterprise &amp; government teams</span></div>
-              <div class="about-stat" data-aos="zoom-in" data-aos-delay="650"><strong>Top 70</strong><span>ECPC 2024</span></div>
+              <div class="about-stat" data-aos="zoom-in" data-aos-delay="350"><strong>100+</strong><span data-i18n="st1">learners mentored</span></div>
+              <div class="about-stat" data-aos="zoom-in" data-aos-delay="450"><strong>4+</strong><span data-i18n="st2">client projects delivered</span></div>
+              <div class="about-stat" data-aos="zoom-in" data-aos-delay="550"><strong>2</strong><span data-i18n="st3">enterprise &amp; government teams</span></div>
+              <div class="about-stat" data-aos="zoom-in" data-aos-delay="650"><strong>Top 70</strong><span data-i18n="st4">ECPC 2024</span></div>
             </div>
           </div>
 
@@ -129,55 +144,62 @@
     <section id="services" class="services section light-background">
 
       <div class="container section-title" data-aos="fade-up">
-        <h2>What do you need?</h2>
-        <p>Pick the one that sounds like you.</p>
+        <h2 data-i18n="sv.h">What do you need?</h2>
+        <p data-i18n="sv.p">Pick the one that sounds like you. Each goes straight to the right conversation.</p>
       </div>
 
       <div class="container">
         <div class="row gy-4 justify-content-center">
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-item item-cyan position-relative">
-              <div class="icon">
-                <svg width="100" height="100" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke="none" stroke-width="0" fill="#f5f5f5" d="M300,521.0016835830174C376.1290562159157,517.8887921683347,466.0731472004068,529.7835943286574,510.70327084640275,468.03025145048787C554.3714126377745,407.6079735673963,508.03601936045806,328.9844924480964,491.2728898941984,256.3432110539036C474.5976632858925,184.082847569629,479.9380746630129,96.60480741107993,416.23090153303,58.64404602377083C348.86323505073057,18.502131276798302,261.93793281208167,40.57373210992963,193.5410806939664,78.93577620505333C130.42746243093433,114.334589627462,98.30271207620316,179.96522072025542,76.75703585869454,249.04625023123273C51.97151888228291,328.5150500222984,13.704378332031375,421.85034740162234,66.52175969318436,486.19268352777647C119.04800174914682,550.1803526380478,217.28368757567262,524.383925680826,300,521.0016835830174"></path>
-                </svg>
-                <i class="bi bi-code-slash"></i>
+            <div class="need-card item-cyan">
+              <div class="need-top">
+                <span class="need-icon"><i class="bi bi-buildings"></i></span>
+                <span class="need-label" data-i18n="n1.label">For businesses</span>
               </div>
-              <a href="#contact" class="stretched-link">
-                <h3>You need software built</h3>
-              </a>
-              <p>Backend systems, APIs, dashboards and SaaS platforms with ASP.NET Core, Angular and SQL Server — from the first requirement to the final handoff.</p>
-              <p class="service-cta">Let&#39;s talk <i class="bi bi-arrow-right"></i></p>
+              <h3 data-i18n="n1.pain">Your business runs on Excel sheets and WhatsApp messages, and it&#39;s quietly costing you.</h3>
+              <p class="need-gets-title" data-i18n="n1.getsTitle">What you get</p>
+              <ul class="need-gets">
+                  <li><i class="bi bi-check2"></i> <span data-i18n="n1.g0">An honest answer on what&#39;s worth building</span></li>
+                  <li><i class="bi bi-check2"></i> <span data-i18n="n1.g1">A system built around how you actually work</span></li>
+                  <li><i class="bi bi-check2"></i> <span data-i18n="n1.g2">A clean handover, and support after launch</span></li>
+              </ul>
+              <p class="need-outcome" data-i18n="n1.out">Less manual work. Numbers you can trust.</p>
+              <button type="button" class="need-cta" data-open-contact data-need="business"><span data-i18n="n1.cta">Tell me about your business</span> <i class="bi bi-arrow-right"></i></button>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-item item-orange position-relative">
-              <div class="icon">
-                <svg width="100" height="100" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke="none" stroke-width="0" fill="#f5f5f5" d="M300,582.0697525312426C382.5290701553225,586.8405444964366,449.9789794690241,525.3245884688669,502.5850820975895,461.55621195738473C556.606425686781,396.0723002908107,615.8543463187945,314.28637112970534,586.6730223649479,234.56875336149918C558.9533121215079,158.8439757836574,454.9685369536778,164.00468322053177,381.49747125262974,130.76875717737553C312.15926192815925,99.40240125094834,248.97055460311594,18.661163978235184,179.8680185752513,50.54337015887873C110.5421016452524,82.52863877960104,119.82277516462835,180.83849132639028,109.12597500060166,256.43424936330496C100.08760227029461,320.3096726198365,92.17705696193138,384.0621239912766,124.79988738764834,439.7174275375508C164.83382741302287,508.01625554203684,220.96474134820875,577.5009287672846,300,582.0697525312426"></path>
-                </svg>
-                <i class="bi bi-mortarboard"></i>
+            <div class="need-card item-orange">
+              <div class="need-top">
+                <span class="need-icon"><i class="bi bi-mortarboard"></i></span>
+                <span class="need-label" data-i18n="n2.label">For students &amp; juniors</span>
               </div>
-              <a href="https://www.instagram.com/_techmaster.official/" class="stretched-link" target="_blank" rel="noopener">
-                <h3>You want to get into tech</h3>
-              </a>
-              <p>Structured tracks in C++, OOP, DSA and problem solving at TechMaster Academy — plus real guidance on landing your first internship and doing well in it.</p>
-              <p class="service-cta">Join TechMaster <i class="bi bi-arrow-right"></i></p>
+              <h3 data-i18n="n2.pain">You&#39;ve learned a lot. Nobody showed you how to actually get hired.</h3>
+              <p class="need-gets-title" data-i18n="n2.getsTitle">What you get</p>
+              <ul class="need-gets">
+                  <li><i class="bi bi-check2"></i> <span data-i18n="n2.g0">Structured tracks in C++, OOP, DSA and problem solving</span></li>
+                  <li><i class="bi bi-check2"></i> <span data-i18n="n2.g1">Real guidance on your CV, applications and interviews</span></li>
+                  <li><i class="bi bi-check2"></i> <span data-i18n="n2.g2">The habits real engineering teams expect</span></li>
+              </ul>
+              <p class="need-outcome" data-i18n="n2.out">You walk into your first internship ready.</p>
+              <button type="button" class="need-cta" data-open-contact data-need="learn"><span data-i18n="n2.cta">I want to learn</span> <i class="bi bi-arrow-right"></i></button>
+              <a href="https://www.instagram.com/_techmaster.official/" target="_blank" rel="noopener" class="need-link" data-i18n="n2.tm">Or visit TechMaster Academy →</a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="service-item item-teal position-relative">
-              <div class="icon">
-                <svg width="100" height="100" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke="none" stroke-width="0" fill="#f5f5f5" d="M300,541.5067337569781C382.14930387511276,545.0595476570109,479.8736841581634,548.3450877840088,526.4010558755058,480.5488172755941C571.5218469581645,414.80211281144784,517.5187510058486,332.0715597781072,496.52539010469104,255.14436215662573C477.37192572678356,184.95920475031193,473.57363656557914,105.61284051026155,413.0603344069578,65.22779650032875C343.27470386102294,18.654635553484475,251.2091493199835,5.337323636656869,175.0934190732945,40.62881213300186C97.87086631185822,76.43348514350839,51.98124368387456,156.15599469081315,36.44837278890362,239.84606092416172C21.716077023791087,319.22268207091537,43.775223500013084,401.1760424656574,96.891909868211,461.97329694683043C147.22146801428983,519.5804099606455,223.5754009179313,538.201503339737,300,541.5067337569781"></path>
-                </svg>
-                <i class="bi bi-people"></i>
+            <div class="need-card item-teal">
+              <div class="need-top">
+                <span class="need-icon"><i class="bi bi-megaphone"></i></span>
+                <span class="need-label" data-i18n="n3.label">For creators &amp; organisers</span>
               </div>
-              <a href="#contact" class="stretched-link">
-                <h3>You want to collaborate</h3>
-              </a>
-              <p>Content, talks, workshops or a project together. If it&#39;s about tech and it&#39;s real, let&#39;s make it happen.</p>
-              <p class="service-cta">Reach out <i class="bi bi-arrow-right"></i></p>
+              <h3 data-i18n="n3.pain">You need someone who can make tech make sense to a mixed room.</h3>
+              <p class="need-gets-title" data-i18n="n3.getsTitle">What you get</p>
+              <ul class="need-gets">
+                  <li><i class="bi bi-check2"></i> <span data-i18n="n3.g0">Talks and workshops for technical and non-technical audiences</span></li>
+                  <li><i class="bi bi-check2"></i> <span data-i18n="n3.g1">Content collaborations in Egyptian Arabic</span></li>
+                  <li><i class="bi bi-check2"></i> <span data-i18n="n3.g2">A topic tuned to who&#39;s in the room</span></li>
+              </ul>
+              <p class="need-outcome" data-i18n="n3.out">An audience that leaves understanding tech.</p>
+              <button type="button" class="need-cta" data-open-contact data-need="collab"><span data-i18n="n3.cta">Let&#39;s collaborate</span> <i class="bi bi-arrow-right"></i></button>
             </div>
           </div>
         </div>
@@ -185,26 +207,65 @@
 
     </section><!-- /Services Section -->
 
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
+    <!-- How it works -->
+    <section id="how" class="how section">
 
       <div class="container section-title" data-aos="fade-up">
-        <h2>Experience</h2>
-        <p>Enterprise, government, freelance and teaching — real teams, real users, real deadlines.</p>
+        <h2 data-i18n="how.h">How it works</h2>
+        <p data-i18n="how.p">From first message to first step.</p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="how-step">
+              <span class="how-num">01</span>
+              <h3 data-i18n="s1.t">Tell me what you need</h3>
+              <p data-i18n="s1.d">Four quick questions. No call to book first.</p>
+            </div>
+          </div>
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="how-step">
+              <span class="how-num">02</span>
+              <h3 data-i18n="s2.t">I reply on WhatsApp</h3>
+              <p data-i18n="s2.d">With a concrete next step, written by me, not a sales script.</p>
+            </div>
+          </div>
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="how-step">
+              <span class="how-num">03</span>
+              <h3 data-i18n="s3.t">We get to work</h3>
+              <p data-i18n="s3.d">A system, a learning plan or a collab, built around you.</p>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-5" data-aos="fade-up">
+          <button type="button" class="btn-main" data-open-contact><span data-i18n="how.cta">Start, two minutes</span> <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+
+    </section><!-- /How it works -->
+
+    <!-- Resume Section -->
+    <section id="resume" class="resume section light-background">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2 data-i18n="rs.h">Experience</h2>
+        <p data-i18n="rs.p">Enterprise, government, freelance and teaching. Real teams, real users, real deadlines.</p>
       </div>
 
       <div class="container">
         <div class="row">
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Work</h3>
+            <h3 class="resume-title" data-i18n="rs.work">Work</h3>
             <div class="resume-item" data-aos="fade-up">
               <h4>Software Engineer Intern</h4>
               <h5>Jul 2026 – Sep 2026</h5>
               <p><em>Information and Decision Support Center (IDSC)</em></p>
               <ul>
-                <li>Delivered backend modules for a government software project using C#, ASP.NET Core, EF Core and SQL Server.</li>
-                <li>Implemented business rules, validation, data access and API workflows following Clean Architecture and SOLID.</li>
+                <li><span data-i18n="x1.b0">Delivered backend modules for a government software project using C#, ASP.NET Core, EF Core and SQL Server.</span></li>
+                <li><span data-i18n="x1.b1">Implemented business rules, validation, data access and API workflows following Clean Architecture and SOLID.</span></li>
               </ul>
             </div>
             <div class="resume-item" data-aos="fade-up">
@@ -212,8 +273,8 @@
               <h5>Jun 2026 – Aug 2026</h5>
               <p><em>Link Development</em></p>
               <ul>
-                <li>Developed and enhanced enterprise application features across backend logic, APIs and data handling.</li>
-                <li>Worked inside a professional engineering team — from business requirements to feature delivery.</li>
+                <li><span data-i18n="x2.b0">Developed and enhanced enterprise application features across backend logic, APIs and data handling.</span></li>
+                <li><span data-i18n="x2.b1">Worked inside a professional engineering team, from business requirements to feature delivery.</span></li>
               </ul>
             </div>
             <div class="resume-item" data-aos="fade-up">
@@ -221,8 +282,8 @@
               <h5>2025 – Present</h5>
               <p><em>TechMaster Academy</em></p>
               <ul>
-                <li>Lead software-development training and mentoring for 100+ learners across 3 technical tracks.</li>
-                <li>Design project-based learning paths, assessments and code reviews.</li>
+                <li><span data-i18n="x3.b0">Lead software-development training and mentoring for 100+ learners across 3 technical tracks.</span></li>
+                <li><span data-i18n="x3.b1">Design project-based learning paths, assessments and code reviews.</span></li>
               </ul>
             </div>
             <div class="resume-item" data-aos="fade-up">
@@ -230,45 +291,45 @@
               <h5>May 2025 – Present</h5>
               <p><em>Mostaql &amp; Upwork</em></p>
               <ul>
-                <li>Delivered client projects including web applications, admin dashboards and business systems.</li>
-                <li>Own delivery end to end: requirements, data modeling, implementation and handoff.</li>
+                <li><span data-i18n="x4.b0">Delivered client projects including web applications, admin dashboards and business systems.</span></li>
+                <li><span data-i18n="x4.b1">Own delivery end to end: requirements, data modeling, implementation and handoff.</span></li>
               </ul>
             </div>
           </div>
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Training</h3>
+            <h3 class="resume-title" data-i18n="rs.train">Training</h3>
             <div class="resume-item" data-aos="fade-up">
               <h4>Microsoft ML Engineer Track</h4>
               <h5>Nov 2025 – Jul 2026</h5>
               <p><em>Telecom Egypt</em></p>
-              <p>Python, machine learning, deep learning, Azure ML, MLflow and MLOps.</p>
+              <p data-i18n="t1">Python, machine learning, deep learning, Azure ML, MLflow and MLOps.</p>
             </div>
             <div class="resume-item" data-aos="fade-up">
               <h4>Cloud Architecture</h4>
               <h5>Jul 2025 – Aug 2025</h5>
               <p><em>National Telecommunication Institute (NTI)</em></p>
-              <p>Cloud infrastructure, networking, architecture and deployment fundamentals.</p>
+              <p data-i18n="t2">Cloud infrastructure, networking, architecture and deployment fundamentals.</p>
             </div>
             <div class="resume-item" data-aos="fade-up">
               <h4>Software Development Programs</h4>
               <h5>Oct 2024 – Nov 2025</h5>
               <p><em>DEPI / Global Knowledge · Upskilling · Web Masters · ITIDA Gigs · Coach Academy</em></p>
-              <p>C#, ASP.NET Core, EF Core, Web APIs, SQL Server, Angular, problem solving and client delivery.</p>
+              <p data-i18n="t3">C#, ASP.NET Core, EF Core, Web APIs, SQL Server, Angular, problem solving and client delivery.</p>
             </div>
 
-            <h3 class="resume-title">Education</h3>
+            <h3 class="resume-title" data-i18n="rs.edu">Education</h3>
             <div class="resume-item" data-aos="fade-up">
               <h4>B.Eng. Computer Engineering</h4>
               <h5>2023 – 2027</h5>
               <p><em>May University in Cairo</em></p>
-              <p>Founded a university community that runs free problem-solving and software-development sessions for students.</p>
+              <p data-i18n="e1">Founded a university community that runs free problem-solving and software-development sessions for students.</p>
             </div>
             <div class="resume-item" data-aos="fade-up">
               <h4>ECPC 2024</h4>
               <h5>2024</h5>
               <p><em>Egyptian Collegiate Programming Contest</em></p>
-              <p>Top 70 out of 190 teams.</p>
+              <p data-i18n="e2">Top 70 out of 190 teams.</p>
             </div>
           </div>
 
@@ -278,48 +339,48 @@
     </section><!-- /Resume Section -->
 
     <!-- Skills Section -->
-    <section id="skills" class="skills section light-background">
+    <section id="skills" class="skills section">
 
       <div class="container section-title" data-aos="fade-up">
-        <h2>Skills</h2>
-        <p>The tools I use to ship.</p>
+        <h2 data-i18n="sk.h">Skills</h2>
+        <p data-i18n="sk.p">The tools I ship with.</p>
       </div>
 
       <div class="container">
         <div class="row gy-4">
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="skill-group">
-              <h4><i class="bi bi-hdd-stack"></i> Backend</h4>
+              <h4><i class="bi bi-hdd-stack"></i> <span data-i18n="sk.g1">Backend</span></h4>
               <div class="skill-tags"><span class="skill-tag">C#</span><span class="skill-tag">ASP.NET Core</span><span class="skill-tag">Web API</span><span class="skill-tag">EF Core</span><span class="skill-tag">LINQ</span><span class="skill-tag">REST APIs</span><span class="skill-tag">SQL Server</span></div>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
             <div class="skill-group">
-              <h4><i class="bi bi-diagram-3"></i> Architecture</h4>
+              <h4><i class="bi bi-diagram-3"></i> <span data-i18n="sk.g2">Architecture</span></h4>
               <div class="skill-tags"><span class="skill-tag">Clean Architecture</span><span class="skill-tag">SOLID</span><span class="skill-tag">DDD</span><span class="skill-tag">Design Patterns</span><span class="skill-tag">API Design</span></div>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
             <div class="skill-group">
-              <h4><i class="bi bi-shield-lock"></i> Security</h4>
+              <h4><i class="bi bi-shield-lock"></i> <span data-i18n="sk.g3">Security</span></h4>
               <div class="skill-tags"><span class="skill-tag">JWT</span><span class="skill-tag">ASP.NET Identity</span><span class="skill-tag">Authentication</span><span class="skill-tag">Authorization</span><span class="skill-tag">RBAC</span></div>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
             <div class="skill-group">
-              <h4><i class="bi bi-window"></i> Frontend</h4>
+              <h4><i class="bi bi-window"></i> <span data-i18n="sk.g4">Frontend</span></h4>
               <div class="skill-tags"><span class="skill-tag">Angular</span><span class="skill-tag">TypeScript</span><span class="skill-tag">RxJS</span><span class="skill-tag">HTML / CSS</span><span class="skill-tag">Bootstrap</span></div>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
             <div class="skill-group">
-              <h4><i class="bi bi-cloud-arrow-up"></i> DevOps &amp; Cloud</h4>
+              <h4><i class="bi bi-cloud-arrow-up"></i> <span data-i18n="sk.g5">DevOps &amp; Cloud</span></h4>
               <div class="skill-tags"><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">CI/CD</span><span class="skill-tag">Azure</span><span class="skill-tag">Git &amp; GitHub</span></div>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
             <div class="skill-group">
-              <h4><i class="bi bi-check2-circle"></i> Quality</h4>
+              <h4><i class="bi bi-check2-circle"></i> <span data-i18n="sk.g6">Quality</span></h4>
               <div class="skill-tags"><span class="skill-tag">Unit Testing</span><span class="skill-tag">Debugging</span><span class="skill-tag">Code Review</span><span class="skill-tag">Agile</span><span class="skill-tag">DSA</span></div>
             </div>
           </div>
@@ -328,81 +389,88 @@
 
     </section><!-- /Skills Section -->
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-      <div class="container">
-        <div class="section-title" data-aos="fade-up">
-          <h2>Get in touch</h2>
-          <p>Got a project, a question or an idea? Send it over — I read every message.</p>
-        </div>
-
-        <div class="contact-section" data-aos="fade-up" data-aos-delay="100">
-          <div class="contact-info">
-            <h2>Contact</h2>
-            <div class="info-item" data-aos="fade-up">
-              <i class="fas fa-envelope"></i>
-              <div>
-                <h3>Email</h3>
-                <a href="mailto:m7amd.ayman.adel@gmail.com">m7amd.ayman.adel@gmail.com</a>
-              </div>
-            </div>
-            <div class="info-item" data-aos="fade-up">
-              <i class="fab fa-whatsapp"></i>
-              <div>
-                <h3>WhatsApp</h3>
-                <a href="https://wa.me/201029907297" target="_blank" rel="noopener">Message me on WhatsApp</a>
-              </div>
-            </div>
-            <div class="info-item" data-aos="fade-up">
-              <i class="fab fa-linkedin"></i>
-              <div>
-                <h3>LinkedIn</h3>
-                <a href="https://www.linkedin.com/in/m7amdayman/" target="_blank" rel="noopener">m7amdayman</a>
-              </div>
-            </div>
-            <div class="info-item" data-aos="fade-up">
-              <i class="fab fa-github"></i>
-              <div>
-                <h3>GitHub</h3>
-                <a href="https://github.com/m7mdaymn" target="_blank" rel="noopener">m7mdaymn</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-form">
-            <h2>Send a message</h2>
-            <form id="mail-form">
-              <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
-              <input type="email" name="email" placeholder="Your email" aria-label="Your email" required>
-              <textarea name="message" rows="5" placeholder="Your message" aria-label="Your message" required></textarea>
-              <button type="submit">Send message</button>
-            </form>
+    <!-- Contact / final CTA -->
+    <section id="contact" class="contact-cta section light-background">
+      <div class="container" data-aos="fade-up">
+        <div class="cta-box">
+          <h2 data-i18n="ct.h">Tell me what you&#39;re trying to build, learn or run.</h2>
+          <p data-i18n="ct.p">I read every message myself.</p>
+          <button type="button" class="btn-main btn-light-main" data-open-contact><span data-i18n="ct.cta">Start, two minutes</span> <i class="bi bi-arrow-right"></i></button>
+          <div class="cta-links">
+            <a href="mailto:m7amd.ayman.adel@gmail.com"><i class="bi bi-envelope"></i> m7amd.ayman.adel@gmail.com</a>
+            <a href="https://www.linkedin.com/in/m7amdayman/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/m7mdaymn" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
           </div>
         </div>
       </div>
-    </section><!-- /Contact Section -->
+    </section><!-- /Contact -->
 
   </main>
 
-  <footer id="footer" class="footer position-relative light-background">
+  <footer id="footer" class="footer position-relative">
     <div class="container">
-      <h3 class="sitename">Mohamed Ayman</h3>
-      <p>Shipping real software. Sharing the real side of tech.</p>
+      <a href="#hero" class="brand brand-footer"><span class="brand-mark">ma<span>.</span></span></a>
+      <p data-i18n="ft.p">Software Engineer &amp; Educator · Cairo, Egypt</p>
       <div class="social-links d-flex justify-content-center">
-              <a href="https://www.linkedin.com/in/m7amdayman/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-              <a href="https://github.com/m7mdaymn" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
-              <a href="https://www.facebook.com/m7amdayman.dev/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-              <a href="https://www.instagram.com/m7amdayman.dev/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-              <a href="https://www.tiktok.com/@m7amdayman.dev" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
-              <a href="https://www.youtube.com/@m7amdayman" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="https://www.linkedin.com/in/m7amdayman/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://github.com/m7mdaymn" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.facebook.com/m7amdayman.dev/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/m7amdayman.dev/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.tiktok.com/@m7amdayman.dev" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="https://www.youtube.com/@m7amdayman" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
       </div>
-      <div class="container">
-        <div class="copyright">
-          <span>©</span> <strong class="px-1 sitename">Mohamed Ayman</strong> <span>2026</span>
-        </div>
+      <div class="copyright">
+        <span>©</span> <strong class="px-1 sitename">Mohamed Ayman</strong> <span>2026</span>
       </div>
     </div>
   </footer>
+
+  <!-- Contact modal: 4 questions, then WhatsApp -->
+  <div class="cm-backdrop" id="cm" hidden>
+    <div class="cm" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+      <button type="button" class="cm-close" id="cm-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      <div class="cm-progress"><span id="cm-bar"></span></div>
+      <p class="cm-step-label" data-i18n="cm.step">Question</p> <span class="cm-step-num" id="cm-num">1/4</span>
+
+      <div class="cm-pane" data-pane="1">
+        <h3 id="cm-title" data-i18n="cm.q1">What do you need?</h3>
+        <div class="cm-options" data-field="need">
+          <button type="button" class="cm-opt" data-value="business"><span data-i18n="cm.o1">A system for my business</span></button>
+          <button type="button" class="cm-opt" data-value="learn"><span data-i18n="cm.o2">Learn and get into tech</span></button>
+          <button type="button" class="cm-opt" data-value="collab"><span data-i18n="cm.o3">A talk, workshop or collab</span></button>
+          <button type="button" class="cm-opt" data-value="other"><span data-i18n="cm.o4">Something else</span></button>
+        </div>
+      </div>
+
+      <div class="cm-pane" data-pane="2" hidden>
+        <h3 data-i18n="cm.q2">What&#39;s your name?</h3>
+        <input type="text" id="cm-name" class="cm-input" autocomplete="name" data-i18n-ph="cm.ph2" placeholder="Your name">
+        <input type="text" id="cm-org" class="cm-input" data-i18n-ph="cm.ph2b" placeholder="Company or university (optional)">
+      </div>
+
+      <div class="cm-pane" data-pane="3" hidden>
+        <h3 data-i18n="cm.q3">Tell me a bit more</h3>
+        <textarea id="cm-details" class="cm-input" rows="4" data-i18n-ph="cm.ph3" placeholder="What are you trying to build, learn or run?"></textarea>
+      </div>
+
+      <div class="cm-pane" data-pane="4" hidden>
+        <h3 data-i18n="cm.q4">When do you want to start?</h3>
+        <div class="cm-options" data-field="when">
+          <button type="button" class="cm-opt" data-value="asap"><span data-i18n="cm.w1">As soon as possible</span></button>
+          <button type="button" class="cm-opt" data-value="month"><span data-i18n="cm.w2">Within a month</span></button>
+          <button type="button" class="cm-opt" data-value="exploring"><span data-i18n="cm.w3">Just exploring for now</span></button>
+        </div>
+      </div>
+
+      <p class="cm-error" id="cm-error" hidden></p>
+
+      <div class="cm-nav">
+        <button type="button" class="cm-back" id="cm-back"><span data-i18n="cm.back">Back</span></button>
+        <button type="button" class="btn-main" id="cm-next"><span data-i18n="cm.next">Next</span> <i class="bi bi-arrow-right"></i></button>
+        <button type="button" class="btn-main cm-send" id="cm-send" hidden><i class="bi bi-whatsapp"></i> <span data-i18n="cm.send">Send on WhatsApp</span></button>
+      </div>
+    </div>
+  </div>
 
   <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
@@ -423,16 +491,8 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
-  <script>
-    document.getElementById('mail-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const f = e.target;
-      const subject = encodeURIComponent('Hello from ' + f.name.value);
-      const body = encodeURIComponent(f.message.value + '\n\n— ' + f.name.value + ' (' + f.email.value + ')');
-      window.location.href = 'mailto:m7amd.ayman.adel@gmail.com?subject=' + subject + '&body=' + body;
-    });
-  </script>
+  <script src="assets/js/site.js"></script>
 
 </body>
 
-</html>
+</html>
