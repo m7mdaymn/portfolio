@@ -64,9 +64,9 @@
 "top.cta": "اشتغل معايا",
 "wa.tip": "كلّمني",
 "hero.eyebrow": "Software Engineer ومُدرّس",
-"hero.name": "محمد أيمن",
+"hero.name": "محمد <span class=\"ayman\">أيمن</span>",
 "hero.head": "ببني سوفتوير. وبعلّم السوفتوير.",
-"hero.tag": "بسلّم سوفتوير حقيقي، وبشارك الوش الحقيقي للتك.",
+"hero.tag": "بسلّم سوفتوير حقيقي، وبشارك <span class=\"grad\">الوش الحقيقي</span> للتك.",
 "hero.cta1": "ابدأ مشروعك",
 "hero.cta2": "محتاج إيه؟",
 "about.city": "القاهرة، مصر",
@@ -138,10 +138,7 @@
     var rtl = next === "ar";
     document.documentElement.lang = next;
     document.body.classList.toggle("is-ar", rtl);
-    ["main", "footer", "cm"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) { el.setAttribute("dir", rtl ? "rtl" : "ltr"); }
-    });
+    document.documentElement.setAttribute("dir", rtl ? "rtl" : "ltr");
     var t = document.getElementById("lang-toggle");
     if (t) { t.textContent = rtl ? "EN" : "عربي"; }
     store("lang", next);
@@ -242,6 +239,7 @@
         var field = b.parentElement.dataset.field;
         selectOption(field, b.dataset.value);
         if (field === "need") { setTimeout(function () { showStep(2); }, 180); }
+        if (field === "when") { setTimeout(function () { $("cm-send").focus(); }, 50); }
       });
     });
     $("cm-next").addEventListener("click", function () { if (valid(step)) { showStep(step + 1); } });
@@ -251,7 +249,9 @@
     cm.addEventListener("click", function (e) { if (e.target === cm) { closeModal(); } });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !cm.hidden) { closeModal(); } });
     cm.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); $("cm-next").click(); }
+      if (e.key !== "Enter" || e.target.tagName === "TEXTAREA" || e.target.tagName === "BUTTON") { return; }
+      e.preventDefault();
+      if (step === TOTAL) { send(); } else if (valid(step)) { showStep(step + 1); }
     });
   });
 })();
