@@ -24,14 +24,14 @@
     function countUp(el) {
       if (countDone.has(el)) { return; }
       countDone.add(el);
-      var to = Number(el.dataset.count), pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
+      var to = Number(el.dataset.count), from = Number(el.dataset.from || 0), pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
       if (reduce) { el.textContent = pre + to + suf; return; }
       var start = null, dur = 1400;
       function tick(t) {
         if (start === null) { start = t; }
         var k = Math.min(1, (t - start) / dur);
         var eased = 1 - Math.pow(1 - k, 3);
-        el.textContent = pre + Math.round(to * eased) + suf;
+        el.textContent = pre + Math.round(from + (to - from) * eased) + suf;
         if (k < 1) { requestAnimationFrame(tick); }
       }
       requestAnimationFrame(tick);
@@ -52,7 +52,7 @@
     var bar = document.getElementById("nav-progress");
     var rail = document.getElementById("rail");
     var footer = document.getElementById("footer");
-    var sections = ["hero", "about", "services", "how", "resume", "skills", "contact"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var sections = ["hero", "about", "services", "how", "resume", "trust", "skills", "contact"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
     var spyLinks = document.querySelectorAll("[data-spy]");
     var progressEls = document.querySelectorAll("[data-progress]");
     var lastY = window.scrollY, ticking = false;
@@ -126,7 +126,7 @@
         });
         hero.addEventListener("mouseleave", function () { hv.style.setProperty("--mx", 0); hv.style.setProperty("--my", 0); });
       }
-      document.querySelectorAll(".need-card").forEach(function (card) {
+      document.querySelectorAll(".need-card, .principle, .impact-item, .path").forEach(function (card) {
         card.addEventListener("mousemove", function (e) {
           var r = card.getBoundingClientRect();
           card.style.setProperty("--x", (e.clientX - r.left) + "px");
