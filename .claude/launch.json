@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/mohammed/AppData/Local/Temp/claude/s/116029800944/scratchpad/static-server.js", "C:/DATA/Personal Brand/Portfolio", "5500"],
+      "port": 5500
+    }
+  ]
+}
